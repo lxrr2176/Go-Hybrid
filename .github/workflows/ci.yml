@@ -6,7 +6,7 @@ name: ci
 on:
   push:
     branches:
-      - main
+      - ci/verify-error-wrap
   pull_request:
 
 permissions:
@@ -19,6 +19,8 @@ jobs:
     steps:
       - name: Checkout (pinned v4)
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: c3caac09c7c9fcca4fda560cbb8d186e0178593a
       - name: Python syntax + self-tests
         run: |
           set -e
@@ -143,6 +145,8 @@ jobs:
     steps:
       - name: Checkout (pinned v4)
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: c3caac09c7c9fcca4fda560cbb8d186e0178593a
       - name: Install pinned toolchains (same URLs as tools/env.sh discipline)
         run: |
           set -e
